@@ -1,102 +1,93 @@
-const STORAGE_KEY = "course-board";
+// The board lives on the server. Every change is an API call that returns the
+// whole board, which is then rendered again.
 
-const SAMPLE_BOARD = {
-  title: "Web Technologies (CS-301)",
-  columns: [
-    { id: "planned", name: "Planned", cards: [
-      { id: "c1", title: "Introduction to React", type: "Lecture", notes: "Components, props and state with a to-do list example." },
-      { id: "c2", title: "Mini project brief", type: "Assignment", notes: "Teams of three build a responsive department website." }
-    ] },
-    { id: "preparing", name: "Preparing", cards: [
-      { id: "c3", title: "JavaScript and the DOM", type: "Lecture", notes: "Selectors, events and event delegation, with live coding." },
-      { id: "c4", title: "Lab 4: Form validation", type: "Lab", notes: "HTML5 validation attributes plus custom JavaScript checks." }
-    ] },
-    { id: "ready", name: "Ready", cards: [
-      { id: "c5", title: "Quiz 2: CSS layout", type: "Quiz", notes: "15 MCQs on Flexbox and Grid, 20 minutes." },
-      { id: "c6", title: "Lab 3: Responsive layouts", type: "Lab", notes: "Three-column page that collapses on mobile screens." }
-    ] },
-    { id: "delivered", name: "Delivered", cards: [
-      { id: "c7", title: "HTTP request and response", type: "Lecture", notes: "Methods, status codes and headers, shown in DevTools." },
-      { id: "c8", title: "Assignment 1: Portfolio page", type: "Assignment", notes: "Semantic HTML5 and CSS only. Due end of week 3." }
-    ] },
-    { id: "reviewed", name: "Reviewed", cards: [
-      { id: "c9", title: "Quiz 1: HTML basics", type: "Quiz", notes: "Class average 7.4 out of 10. Revisit tables and forms." }
-    ] }
-  ]
-};
-
-let board = loadBoard();
-let addTargetColumnId = null;
+let board = { title: "", columns: [] };
+let dialogMode = null; // { kind: "add", columnId } or { kind: "edit", cardId }
+const chatHistory = []; // kept in this page only
 
 const boardEl = document.getElementById("board");
 const titleInput = document.getElementById("course-title");
+const statusEl = document.getElementById("status");
 const dialog = document.getElementById("card-dialog");
 const form = document.getElementById("card-form");
+const chatForm = document.getElementById("chat-form");
+const chatInput = document.getElementById("chat-input");
+const chatLog = document.getElementById("chat-log");
+const chatSend = document.getElementById("chat-send");
 
 const dropMarker = document.createElement("div");
 dropMarker.className = "drop-marker";
 
-function loadBoard() {
+class ApiError extends Error {}
+
+async function api(method, url, body) {
+  const options = { method, headers: {} };
+  if (body !== undefined) {
+    options.headers["Content-Type"] = "application/json";
+    options.body = JSON.stringify(body);
+  }
+  let response;
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    if (saved && Array.isArray(saved.columns)) return saved;
+    response = await fetch(url, options);
   } catch (error) {
-    // Corrupt or missing data: fall back to the sample board.
+    throw new ApiError("Cannot reach the server.");
   }
-  return structuredClone(SAMPLE_BOARD);
+  if (response.status === 401) {
+    location.replace("/login.html");
+    throw new ApiError("Not signed in.");
+  }
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const detail = typeof data.detail === "string" ? data.detail : "The change was not accepted.";
+    throw new ApiError(detail);
+  }
+  return data;
 }
 
-function saveBoard() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(board));
-}
-
-function findColumn(columnId) {
-  return board.columns.find((column) => column.id === columnId);
-}
-
-function addCard(columnId, title, type, notes) {
-  const id = "c" + Date.now() + Math.random().toString(36).slice(2, 6);
-  findColumn(columnId).cards.push({ id, title, type, notes });
-  saveBoard();
+// Run a board change; on success show the returned board, on failure show why and reload.
+async function change(method, url, body) {
+  statusEl.textContent = "";
+  try {
+    board = await api(method, url, body);
+  } catch (error) {
+    statusEl.textContent = error.message;
+    board = await api("GET", "/api/board").catch(() => board);
+  }
   render();
 }
 
-function deleteCard(cardId) {
+function findCard(cardId) {
   for (const column of board.columns) {
-    column.cards = column.cards.filter((card) => card.id !== cardId);
+    const card = column.cards.find((c) => c.id === cardId);
+    if (card) return card;
   }
-  saveBoard();
-  render();
+  return null;
 }
 
+const addCard = (columnId, title, type, notes) =>
+  change("POST", "/api/cards", { column_id: columnId, title, type, notes });
+const editCard = (cardId, title, type, notes) =>
+  change("PATCH", "/api/cards/" + cardId, { title, type, notes });
+const deleteCard = (cardId) => change("DELETE", "/api/cards/" + cardId);
 // toIndex is the position among the target column's cards, not counting the moved card.
-function moveCard(cardId, toColumnId, toIndex) {
-  let moved;
-  for (const column of board.columns) {
-    const index = column.cards.findIndex((card) => card.id === cardId);
-    if (index !== -1) moved = column.cards.splice(index, 1)[0];
-  }
-  if (!moved) return;
-  findColumn(toColumnId).cards.splice(toIndex, 0, moved);
-  saveBoard();
-  render();
-}
-
-function renameColumn(columnId, name) {
-  findColumn(columnId).name = name;
-  saveBoard();
-}
-
-function setTitle(title) {
-  board.title = title;
-  saveBoard();
-}
+const moveCard = (cardId, toColumnId, toIndex) =>
+  change("POST", "/api/cards/" + cardId + "/move", { column_id: toColumnId, position: toIndex });
+const renameColumn = (columnId, name) => change("PATCH", "/api/columns/" + columnId, { name });
+const setTitle = (title) => change("PATCH", "/api/board", { title });
 
 function createElement(tag, className, text) {
   const element = document.createElement(tag);
   if (className) element.className = className;
   if (text !== undefined) element.textContent = text;
   return element;
+}
+
+function smallButton(label, ariaLabel, onClick) {
+  const button = createElement("button", "delete-button", label);
+  button.type = "button";
+  button.setAttribute("aria-label", ariaLabel);
+  button.addEventListener("click", onClick);
+  return button;
 }
 
 function renderCard(card) {
@@ -106,17 +97,18 @@ function renderCard(card) {
 
   const top = createElement("div", "card-top");
   top.append(createElement("span", "card-type", card.type));
-  const deleteButton = createElement("button", "delete-button", "Delete");
-  deleteButton.type = "button";
-  deleteButton.setAttribute("aria-label", "Delete card " + card.title);
-  deleteButton.addEventListener("click", () => deleteCard(card.id));
-  top.append(deleteButton);
+  const buttons = createElement("div", "card-buttons");
+  buttons.append(
+    smallButton("Edit", "Edit card " + card.title, () => openEditDialog(card.id)),
+    smallButton("Delete", "Delete card " + card.title, () => deleteCard(card.id)),
+  );
+  top.append(buttons);
 
   cardEl.append(top, createElement("h3", "card-title", card.title));
   if (card.notes) cardEl.append(createElement("p", "card-notes", card.notes));
 
   cardEl.addEventListener("dragstart", (event) => {
-    event.dataTransfer.setData("text/plain", card.id);
+    event.dataTransfer.setData("text/plain", String(card.id));
     event.dataTransfer.effectAllowed = "move";
     cardEl.classList.add("dragging");
   });
@@ -142,10 +134,12 @@ function renderColumn(column) {
 
   const nameInput = createElement("input", "column-name");
   nameInput.value = column.name;
+  nameInput.maxLength = 40;
   nameInput.setAttribute("aria-label", "Column name");
   nameInput.addEventListener("change", () => {
-    renameColumn(column.id, nameInput.value.trim() || column.name);
-    nameInput.value = column.name;
+    const name = nameInput.value.trim();
+    if (name && name !== column.name) renameColumn(column.id, name);
+    else nameInput.value = column.name;
   });
 
   const list = createElement("div", "card-list");
@@ -168,7 +162,8 @@ function renderColumn(column) {
     const index = getDropIndex(list, event.clientY);
     columnEl.classList.remove("drag-over");
     dropMarker.remove();
-    moveCard(event.dataTransfer.getData("text/plain"), column.id, index);
+    const cardId = Number(event.dataTransfer.getData("text/plain"));
+    if (cardId) moveCard(cardId, column.id, index);
   });
 
   const addButton = createElement("button", "add-button", "Add card");
@@ -184,24 +179,101 @@ function render() {
   boardEl.replaceChildren(...board.columns.map(renderColumn));
 }
 
-function openAddDialog(columnId) {
-  addTargetColumnId = columnId;
-  form.reset();
+function openDialog(heading, title, type, notes) {
+  document.getElementById("dialog-heading").textContent = heading;
+  document.getElementById("dialog-submit").textContent = heading;
+  document.getElementById("card-title").value = title;
+  document.getElementById("card-type").value = type;
+  document.getElementById("card-notes").value = notes;
   dialog.showModal();
+}
+
+function openAddDialog(columnId) {
+  dialogMode = { kind: "add", columnId };
+  openDialog("Add card", "", "Lecture", "");
+}
+
+function openEditDialog(cardId) {
+  const card = findCard(cardId);
+  if (!card) return;
+  dialogMode = { kind: "edit", cardId };
+  openDialog("Save card", card.title, card.type, card.notes);
 }
 
 form.addEventListener("submit", () => {
   const title = document.getElementById("card-title").value.trim();
   const type = document.getElementById("card-type").value;
   const notes = document.getElementById("card-notes").value.trim();
-  if (title) addCard(addTargetColumnId, title, type, notes);
+  if (!title || !dialogMode) return;
+  if (dialogMode.kind === "add") addCard(dialogMode.columnId, title, type, notes);
+  else editCard(dialogMode.cardId, title, type, notes);
 });
 
 document.getElementById("cancel-button").addEventListener("click", () => dialog.close());
 
 titleInput.addEventListener("change", () => {
-  setTitle(titleInput.value.trim() || board.title);
-  titleInput.value = board.title;
+  const title = titleInput.value.trim();
+  if (title && title !== board.title) setTitle(title);
+  else titleInput.value = board.title;
 });
 
-render();
+document.getElementById("signout-button").addEventListener("click", async () => {
+  await api("POST", "/api/logout").catch(() => {});
+  location.replace("/login.html");
+});
+
+// ---------- chat sidebar ----------
+
+function addChatMessage(kind, text, note) {
+  const messageEl = createElement("p", "chat-message " + kind, text);
+  if (note) messageEl.append(createElement("span", "chat-note", note));
+  chatLog.append(messageEl);
+  chatLog.scrollTop = chatLog.scrollHeight;
+}
+
+function describeRejected(rejected) {
+  if (!rejected.length) return "";
+  const reasons = rejected.map((item) => item.reason).join("; ");
+  return rejected.length + " change(s) were not applied: " + reasons;
+}
+
+chatForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const message = chatInput.value.trim();
+  if (!message) return;
+  chatInput.value = "";
+  addChatMessage("user", message);
+  chatSend.disabled = true;
+  try {
+    const result = await api("POST", "/api/chat", { message, history: chatHistory.slice(-20) });
+    chatHistory.push({ role: "user", content: message }, { role: "assistant", content: result.reply });
+    addChatMessage("assistant", result.reply, describeRejected(result.rejected));
+    board = result.board;
+    render();
+  } catch (error) {
+    addChatMessage("error", error.message);
+  } finally {
+    chatSend.disabled = false;
+    chatInput.focus();
+  }
+});
+
+chatInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    chatForm.requestSubmit();
+  }
+});
+
+// ---------- start ----------
+
+async function start() {
+  const me = await api("GET", "/api/me");
+  document.getElementById("username").textContent = me.username;
+  board = await api("GET", "/api/board");
+  render();
+}
+
+start().catch((error) => {
+  statusEl.textContent = error.message;
+});

@@ -8,15 +8,34 @@
 </head>
 <body>
   <header class="header">
-    <p class="eyebrow">Course planner</p>
-    <input id="course-title" class="course-title" aria-label="Course title">
+    <div class="header-row">
+      <p class="eyebrow">Course planner</p>
+      <div class="account">
+        <span id="username" class="username"></span>
+        <button type="button" id="signout-button" class="button-secondary">Sign out</button>
+      </div>
+    </div>
+    <input id="course-title" class="course-title" aria-label="Course title" maxlength="100">
+    <p id="status" class="status" role="status"></p>
   </header>
 
-  <main id="board" class="board"></main>
+  <div class="layout">
+    <main id="board" class="board"></main>
+
+    <aside class="chat" aria-label="AI assistant">
+      <h2 class="chat-heading">Assistant</h2>
+      <div id="chat-log" class="chat-log" aria-live="polite"></div>
+      <form id="chat-form" class="chat-form">
+        <textarea id="chat-input" rows="2" maxlength="2000" required
+          aria-label="Message to the assistant" placeholder="Ask about the board, or say &quot;Move all labs to Ready&quot;"></textarea>
+        <button type="submit" id="chat-send" class="button-primary">Send</button>
+      </form>
+    </aside>
+  </div>
 
   <dialog id="card-dialog" class="dialog">
     <form id="card-form" method="dialog">
-      <h2>Add card</h2>
+      <h2 id="dialog-heading">Add card</h2>
       <label>Title
         <input id="card-title" required maxlength="80">
       </label>
@@ -33,7 +52,7 @@
       </label>
       <div class="dialog-actions">
         <button type="button" id="cancel-button" class="button-secondary">Cancel</button>
-        <button type="submit" class="button-primary">Add card</button>
+        <button type="submit" id="dialog-submit" class="button-primary">Add card</button>
       </div>
     </form>
   </dialog>

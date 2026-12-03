@@ -219,3 +219,186 @@ input, select, textarea, button {
   background: #FFFFFF;
   color: #1F6FEB;
 }
+
+/* Header: account and status */
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+}
+
+.username {
+  color: #555555;
+}
+
+.account .button-secondary {
+  padding: 4px 12px;
+}
+
+.status {
+  min-height: 1.5em;
+  margin: 4px 0 0;
+  color: #B42318;
+  font-size: 15px;
+}
+
+/* Card actions */
+.card-buttons {
+  display: flex;
+  gap: 4px;
+}
+
+/* Board plus chat sidebar */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: start;
+}
+
+.chat {
+  position: sticky;
+  top: 16px;
+  margin: 24px 40px 40px 0;
+  border: 1px solid #D9D9D9;
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 32px);
+}
+
+.chat-heading {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.chat-log {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 120px;
+  margin-bottom: 12px;
+  font-size: 15px;
+}
+
+.chat-message {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.chat-message.user {
+  align-self: flex-end;
+  background: #EEF4FE;
+}
+
+.chat-message.assistant {
+  align-self: flex-start;
+  border: 1px solid #D9D9D9;
+}
+
+.chat-message.error {
+  align-self: flex-start;
+  color: #B42318;
+  border: 1px solid #F3C5C0;
+}
+
+.chat-note {
+  display: block;
+  margin-top: 6px;
+  color: #555555;
+  font-size: 13px;
+}
+
+.chat-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chat-form textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #D9D9D9;
+  border-radius: 6px;
+  resize: vertical;
+}
+
+.chat-form button {
+  align-self: flex-end;
+}
+
+.chat-form button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+@media (max-width: 1000px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chat {
+    position: static;
+    margin: 0 40px 40px;
+  }
+}
+
+/* Sign-in page */
+.login {
+  max-width: 380px;
+  margin: 12vh auto 0;
+  padding: 0 24px;
+}
+
+.login h1 {
+  margin: 0 0 20px;
+  font-size: 32px;
+}
+
+.login-form label {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.login-form input {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px 10px;
+  border: 1px solid #D9D9D9;
+  border-radius: 6px;
+  font-weight: 400;
+}
+
+.error {
+  min-height: 1.5em;
+  margin: 0 0 12px;
+  color: #B42318;
+  font-size: 15px;
+}
+
+/* Fit five columns next to the chat sidebar, and keep card buttons inside the card */
+.layout .board {
+  grid-template-columns: repeat(5, minmax(180px, 1fr));
+  gap: 16px;
+  padding-right: 20px;
+}
+
+.card-top {
+  flex-wrap: wrap;
+  gap: 4px;
+}
