@@ -1,0 +1,6 @@
+body { font-family: system-ui, sans-serif; margin: 0; color: #111; }
+header, footer { padding: 12px 24px; background: #f4f4f4; }
+main { padding: 24px; max-width: 800px; }
+table { border-collapse: collapse; }
+td, th { border: 1px solid #d9d9d9; padding: 6px 10px; text-align: left; }
+.banner { background: #b42318; color: #fff; padding: 10px 24px; font-weight: 600; }
