@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Course Planner Board</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <p class="eyebrow">Course planner</p>
+    <input id="course-title" class="course-title" aria-label="Course title">
+  </header>
+
+  <main id="board" class="board"></main>
+
+  <dialog id="card-dialog" class="dialog">
+    <form id="card-form" method="dialog">
+      <h2>Add card</h2>
+      <label>Title
+        <input id="card-title" required maxlength="80">
+      </label>
+      <label>Type
+        <select id="card-type">
+          <option>Lecture</option>
+          <option>Lab</option>
+          <option>Assignment</option>
+          <option>Quiz</option>
+        </select>
+      </label>
+      <label>Notes
+        <textarea id="card-notes" rows="3" maxlength="200"></textarea>
+      </label>
+      <div class="dialog-actions">
+        <button type="button" id="cancel-button" class="button-secondary">Cancel</button>
+        <button type="submit" class="button-primary">Add card</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
