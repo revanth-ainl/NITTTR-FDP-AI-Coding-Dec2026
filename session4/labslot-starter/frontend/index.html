@@ -22,11 +22,11 @@
 
   <p id="message" class="message" role="status"></p>
 
-  <h2>Free seats</h2>
-  <table id="grid"></table>
+  <h2 id="grid-heading">Free seats</h2>
+  <table id="grid" aria-labelledby="grid-heading" hidden></table>
 
-  <h2>My bookings</h2>
-  <table id="mine"></table>
+  <h2 id="mine-heading" tabindex="-1">My bookings</h2>
+  <table id="mine" aria-labelledby="mine-heading" hidden></table>
 
   <script src="app.js"></script>
 </body>

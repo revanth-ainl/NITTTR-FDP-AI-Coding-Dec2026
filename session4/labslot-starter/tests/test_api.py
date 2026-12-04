@@ -251,6 +251,8 @@ class TestCreateBooking(ServerTestCase):
             {"period": 7},
             {"period": -1},
             {"period": None},
+            {"period": "1"},  # DECISIONS: period must be a JSON integer
+            {"period": 1.5},
         ]
         for change in cases:
             payload = dict(good, **change)
@@ -295,6 +297,14 @@ class TestCreateBooking(ServerTestCase):
         self.assertEqual(mine, [])
         status, _, _ = self.book("FU0000099", "C", date, 5)
         self.assertEqual(status, 201)
+
+    def test_both_409_rules_apply_already_booked_wins(self):
+        # DECISIONS.md (backend-builder): "already booked on this date" wins over "lab full".
+        date = day(5)
+        for i in range(20):
+            self.assertEqual(self.book("BO%07d" % i, "C", date, 2)[0], 201)
+        status, body, headers = self.book("BO0000000", "C", date, 2)
+        self.assertError(status, body, headers, 409, "already booked on this date")
 
     def test_rebook_after_cancel(self):
         date = day(4)

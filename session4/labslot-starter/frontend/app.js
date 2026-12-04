@@ -3,6 +3,7 @@ const dateSelect = document.getElementById("date");
 const message = document.getElementById("message");
 const grid = document.getElementById("grid");
 const mine = document.getElementById("mine");
+const mineHeading = document.getElementById("mine-heading");
 
 let labs = [];
 let periods = [];
@@ -59,6 +60,12 @@ function labName(id) {
   return found ? found.name : id;
 }
 
+function colHeader(text) {
+  const th = cell("th", text);
+  th.scope = "col";
+  return th;
+}
+
 function roll() {
   return rollInput.value.trim().toUpperCase();
 }
@@ -69,32 +76,40 @@ async function loadGrid() {
   grid.replaceChildren();
 
   const head = document.createElement("tr");
-  head.appendChild(cell("th", "Lab"));
-  periods.forEach((p) => head.appendChild(cell("th", periodLabel(p.period))));
+  head.appendChild(colHeader("Lab"));
+  periods.forEach((p) => head.appendChild(colHeader(periodLabel(p.period))));
   grid.appendChild(head);
 
   data.labs.forEach((lab) => {
     const row = document.createElement("tr");
-    row.appendChild(cell("th", labName(lab.lab_id)));
+    const rowHeader = cell("th", labName(lab.lab_id));
+    rowHeader.scope = "row";
+    row.appendChild(rowHeader);
     lab.periods.forEach((p) => {
       const td = document.createElement("td");
       td.appendChild(cell("span", p.free + " free")).className = "free";
       const btn = cell("button", "Book");
       btn.type = "button";
       btn.disabled = p.free <= 0;
+      btn.dataset.lab = lab.lab_id;
+      btn.dataset.period = p.period;
+      btn.setAttribute("aria-label", "Book " + labName(lab.lab_id) + ", " + periodLabel(p.period));
       btn.addEventListener("click", () => book(lab.lab_id, date, p.period));
       td.appendChild(btn);
       row.appendChild(td);
     });
     grid.appendChild(row);
   });
+  grid.hidden = false;
 }
 
 async function loadMine() {
   mine.replaceChildren();
+  mine.hidden = true;
   const r = roll();
   if (!r) return;
   const list = await api("GET", "/api/bookings?roll_no=" + encodeURIComponent(r));
+  mine.hidden = false;
   if (list.length === 0) {
     const row = document.createElement("tr");
     row.appendChild(cell("td", "No bookings."));
@@ -102,7 +117,7 @@ async function loadMine() {
     return;
   }
   const head = document.createElement("tr");
-  ["Date", "Period", "Lab", ""].forEach((h) => head.appendChild(cell("th", h)));
+  ["Date", "Period", "Lab", "Action"].forEach((h) => head.appendChild(colHeader(h)));
   mine.appendChild(head);
   list.forEach((b) => {
     const row = document.createElement("tr");
@@ -113,6 +128,7 @@ async function loadMine() {
     const btn = cell("button", "Cancel");
     btn.type = "button";
     btn.className = "secondary";
+    btn.setAttribute("aria-label", "Cancel booking " + labName(b.lab_id) + ", " + periodLabel(b.period) + " on " + b.date);
     btn.addEventListener("click", () => cancel(b.id));
     td.appendChild(btn);
     row.appendChild(td);
@@ -142,6 +158,12 @@ async function book(labId, date, period) {
     show(e.message, true);
   }
   await refresh();
+  // refresh() rebuilt the grid, so find the new button for the same slot.
+  const btn = Array.from(grid.querySelectorAll("button")).find(
+    (b) => b.dataset.lab === String(labId) && b.dataset.period === String(period)
+  );
+  if (btn && !btn.disabled) btn.focus();
+  else mineHeading.focus();
 }
 
 async function cancel(id) {
@@ -152,6 +174,7 @@ async function cancel(id) {
     show(e.message, true);
   }
   await refresh();
+  mineHeading.focus();
 }
 
 async function init() {
