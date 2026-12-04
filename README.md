@@ -8,6 +8,7 @@ Each session folder holds the slides, the starter projects participants work fro
 | 1 | The AI developer workspace | `session1/Session-1_AI-Developer-Workspace.pdf` |
 | 2 | AGENTS.md, CLAUDE.md and custom commands | `session2/Session-2_AgentsMD-ClaudeMD-Custom-Commands.pdf` |
 | 3 | Agents, sub-agents and agent teams | `session3/Session-3_Agents-SubAgents-Teams.pdf` |
+| 4 | MCP and external tools | `session4/Session-4_MCP-External-Tools.pdf` |
 
 ## Session 1: The AI developer workspace
 
@@ -47,10 +48,25 @@ Several agents building one app in parallel, coordinating only through planning 
 
 To run LabSlot: `python3 backend/server.py`, then open http://localhost:8080. Tests: `python3 -m unittest discover tests`.
 
+## Session 4: MCP and external tools
+
+Connecting agents to data and services outside the project through MCP (Model Context Protocol) servers.
+
+| Folder | What it is |
+|---|---|
+| `session4/college-erp-mcp/` | **College ERP**: a local MCP server over a made-up CSE department (12 students, 3 courses, attendance, timetable, fees) held in memory and rebuilt on every start. Read-only tools `get_student`, `list_low_attendance`, `get_timetable` and `list_fee_dues`; `record_attendance` writes, so Claude Code asks permission. Also an attendance-policy resource and a `mentor-email` prompt. Student CS2026007's remarks hold a planted prompt injection for the security demo. |
+| `session4/india-lookup/` | **India Lookup**: a local MCP server whose tools call free public APIs with no key: `pincode_lookup` (api.postalpincode.in) and `ifsc_lookup` (ifsc.razorpay.com). Inputs are validated before any network call. Needs internet; check both APIs the day before. |
+| `session4/labslot-starter/` | LabSlot rebuilt by the Session 3 sub-agents, then made accessible on the student page (button labels, focus after book and cancel, table headings). Includes 30 passing tests and a review and security review of the accessibility change. |
+
+Both MCP servers are single Python files run with uv. Add one to Claude Code with `claude mcp add college-erp -- uv run /full/path/to/server.py` (likewise for `india-lookup`). To test without an AI: `npx @modelcontextprotocol/inspector uv run server.py`.
+
 ## Open items
 
 - **Course Planner (full stack):** the live model check (Phase 7) and the board refresh after an AI change (Phase 9) are not ticked yet.
-- **LabSlot:** the security review's High finding (seat hoarding with invented roll numbers) and its Medium findings are not fixed, and two questions in `planning/DECISIONS.md` wait for an answer.
+- **LabSlot (Session 3):** the security review's High finding (seat hoarding with invented roll numbers) and its Medium findings are not fixed, and two questions in `planning/DECISIONS.md` wait for an answer.
+- **LabSlot (Session 4):** the review's two Medium accessibility findings (result messages cut off by focus moves, focus lost after a failed cancel) are not fixed, and two questions in `planning/DECISIONS.md` wait for an answer.
+- **College ERP MCP:** the server instructions say "Read-only access", but `record_attendance` writes.
+- **India Lookup MCP:** network failures reach the agent as raw errors; only an unknown IFSC code gives a friendly message.
 
 ## Conventions
 
