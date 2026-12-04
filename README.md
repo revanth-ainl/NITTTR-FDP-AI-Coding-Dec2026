@@ -9,6 +9,7 @@ Each session folder holds the slides, the starter projects participants work fro
 | 2 | AGENTS.md, CLAUDE.md and custom commands | `session2/Session-2_AgentsMD-ClaudeMD-Custom-Commands.pdf` |
 | 3 | Agents, sub-agents and agent teams | `session3/Session-3_Agents-SubAgents-Teams.pdf` |
 | 4 | MCP and external tools | `session4/Session-4_MCP-External-Tools.pdf` |
+| 5 | Skills, hooks and plugins | `session5/Session-5_Skills-Hooks-Plugins.pdf` |
 
 ## Session 1: The AI developer workspace
 
@@ -60,12 +61,24 @@ Connecting agents to data and services outside the project through MCP (Model Co
 
 Both MCP servers are single Python files run with uv. Add one to Claude Code with `claude mcp add college-erp -- uv run /full/path/to/server.py` (likewise for `india-lookup`). To test without an AI: `npx @modelcontextprotocol/inspector uv run server.py`.
 
+## Session 5: Skills, hooks and plugins
+
+Packaging know-how as skills, enforcing rules with hooks, and sharing both as a plugin.
+
+| Folder | What it is |
+|---|---|
+| `session5/skills/exam-paper-setter/` | A skill that sets an outcome-based (OBE / NBA) mid- or end-semester question paper, with a Course Outcome and Bloom's level for every question. `reference/` holds the paper rules, Bloom's verbs and the CS-301 course file; `scripts/check_paper.py` checks the paper and prints a CO x Bloom's matrix. |
+| `session5/hooks-kit/.claude/` | Two hooks for LabSlot. `guard.py` (PreToolUse) blocks reading or changing secret files such as `.env` and keys, shell commands that mention them, and edits to the paths in `protected-paths.txt` (`planning/CONTRACT.md`, `planning/PLAN.md`). `tests_gate.py` (Stop) keeps Claude working while `python3 -m unittest discover tests` fails. |
+| `session5/fdp-marketplace/` | A plugin marketplace (`nitttr-fdp`) with one plugin, `cse-dept-toolkit`: the exam-paper-setter and fix-bug skills, read-only code-reviewer and security-reviewer agents, and the guard hook. Install with `claude plugin marketplace add ./fdp-marketplace`, then `claude plugin install cse-dept-toolkit@nitttr-fdp`. |
+| `session5/setup-demos.sh` | Creates fresh demo repos under `~/fdp-demo/session5/`: `skills-demo`, `labslot-hooks` (LabSlot with the hooks and a fake `.env`), `labslot-bug` (the same with a planted rounding bug for the tests gate), `fdp-marketplace` and `plugin-try`. `--reset` deletes and recreates that folder. |
+
 ## Open items
 
 - **Course Planner (full stack):** the live model check (Phase 7) and the board refresh after an AI change (Phase 9) are not ticked yet.
 - **LabSlot (Session 3):** the security review's High finding (seat hoarding with invented roll numbers) and its Medium findings are not fixed, and two questions in `planning/DECISIONS.md` wait for an answer.
 - **LabSlot (Session 4):** the review's two Medium accessibility findings (result messages cut off by focus moves, focus lost after a failed cancel) are not fixed, and two questions in `planning/DECISIONS.md` wait for an answer.
 - **College ERP MCP:** the server instructions say "Read-only access", but `record_attendance` writes.
+- **Session 5 setup script:** `setup-demos.sh` copies LabSlot from `../../Session-3_Agents-SubAgents-Teams/demo-backups/labslot-built`, a path outside this repo. In this repo the backup is at `session3/demo-backups/labslot-built`, so the script stops at the hooks step unless that outside folder exists.
 - **India Lookup MCP:** network failures reach the agent as raw errors; only an unknown IFSC code gives a friendly message.
 
 ## Conventions
