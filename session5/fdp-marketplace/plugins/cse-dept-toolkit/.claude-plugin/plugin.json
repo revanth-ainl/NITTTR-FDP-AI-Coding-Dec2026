@@ -1,0 +1,6 @@
+{
+  "name": "cse-dept-toolkit",
+  "version": "1.0.0",
+  "description": "Exam paper setter skill, disciplined bug fixing, code and security reviewer agents, and a guard hook for secrets and protected files.",
+  "author": { "name": "AINexLayer" }
+}

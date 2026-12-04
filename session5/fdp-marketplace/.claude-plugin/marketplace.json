@@ -1,0 +1,12 @@
+{
+  "name": "nitttr-fdp",
+  "description": "Agent tools for engineering college departments (FDP demo)",
+  "owner": { "name": "AINexLayer" },
+  "plugins": [
+    {
+      "name": "cse-dept-toolkit",
+      "source": "./plugins/cse-dept-toolkit",
+      "description": "Exam paper setter skill, disciplined bug fixing, code and security reviewer agents, and a guard hook for secrets and protected files."
+    }
+  ]
+}
