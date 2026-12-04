@@ -1,0 +1,247 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b45309"/>
+    </marker>
+    <style>
+      .h1 { font-size: 26px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 14px; fill: #475569; }
+      .h2 { font-size: 17px; font-weight: 700; fill: #0f172a; }
+      .h3 { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .t { font-size: 12.5px; fill: #334155; }
+      .tm { font-size: 12px; fill: #334155; font-family: Consolas, monospace; }
+      .lbl { font-size: 12px; fill: #475569; }
+      .lblA { font-size: 12px; fill: #92400e; font-weight: 600; }
+      .line { stroke: #475569; stroke-width: 1.8; fill: none; marker-end: url(#arr); }
+      .lineA { stroke: #b45309; stroke-width: 2; fill: none; marker-end: url(#arrA); stroke-dasharray: 6 4; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1040" fill="#f8fafc"/>
+  <text x="30" y="44" class="h1">NITTTR FDP: AI Coding (Dec 2026) - Project Architecture</text>
+  <text x="30" y="68" class="sub">Repository map (left) and the Course Planner full-stack app in session2 (right), the only multi-tier application in the repo</text>
+
+  <!-- ============ LEFT: REPOSITORY MAP ============ -->
+  <rect x="30" y="90" width="370" height="920" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="50" y="120" class="h2">Repository map</text>
+
+  <!-- session1 -->
+  <rect x="50" y="138" width="330" height="250" rx="10" fill="#eef2ff" stroke="#6366f1"/>
+  <text x="66" y="162" class="h3">session1/  AI Developer Workspace</text>
+  <text x="66" y="182" class="tm">Session-1_AI-Developer-Workspace.pdf</text>
+  <rect x="66" y="196" width="298" height="70" rx="8" fill="#fff" stroke="#a5b4fc"/>
+  <text x="78" y="216" class="h3">instant-game/</text>
+  <text x="78" y="235" class="t">Single-file browser game (index.html)</text>
+  <text x="78" y="253" class="t">Open by double-click, no build</text>
+  <rect x="66" y="276" width="298" height="98" rx="8" fill="#fff" stroke="#a5b4fc"/>
+  <text x="78" y="296" class="h3">one-shot-arena/  (NEON ARENA)</text>
+  <text x="78" y="315" class="t">index.html (inline module) + style.css</text>
+  <text x="78" y="333" class="t">Three.js r170 from unpkg CDN, Web Audio</text>
+  <text x="78" y="351" class="t">Built from one prompt; NOTES.md checklist</text>
+  <text x="78" y="367" class="t">Best score in localStorage</text>
+
+  <!-- session2 -->
+  <rect x="50" y="402" width="330" height="590" rx="10" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="66" y="426" class="h3">session2/  AGENTS.md &amp; Custom Commands</text>
+  <text x="66" y="446" class="tm">Session-2_AgentsMD-ClaudeMD-...pdf</text>
+
+  <rect x="66" y="458" width="298" height="72" rx="8" fill="#fff" stroke="#6ee7b7"/>
+  <text x="78" y="478" class="h3">agents-md-examples/</text>
+  <text x="78" y="497" class="t">AGENTS-template.md, bad-AGENTS.md,</text>
+  <text x="78" y="515" class="t">critique-answer-key.md (teaching material)</text>
+
+  <rect x="66" y="540" width="298" height="90" rx="8" fill="#fff" stroke="#6ee7b7"/>
+  <text x="78" y="560" class="h3">claude-kit/</text>
+  <text x="78" y="579" class="t">CLAUDE.md + .claude/commands/:</text>
+  <text x="78" y="597" class="tm">/explain /fix-bug /new-feature</text>
+  <text x="78" y="615" class="tm">/security-review /update-agents-md</text>
+
+  <rect x="66" y="640" width="298" height="90" rx="8" fill="#fff" stroke="#6ee7b7"/>
+  <text x="78" y="660" class="h3">hierarchy-demo/</text>
+  <text x="78" y="679" class="t">Nested instruction files: root AGENTS.md</text>
+  <text x="78" y="697" class="t">applies everywhere; admin/AGENTS.md adds</text>
+  <text x="78" y="715" class="t">rules for admin/ pages (guard.js)</text>
+
+  <rect x="66" y="740" width="298" height="96" rx="8" fill="#fff" stroke="#6ee7b7"/>
+  <text x="78" y="760" class="h3">course-board-starter/</text>
+  <text x="78" y="779" class="t">Front-end-only Kanban MVP</text>
+  <text x="78" y="797" class="t">site/: index.html, app.js, styles.css</text>
+  <text x="78" y="815" class="t">Saves to localStorage; AGENTS.md + PLAN.md</text>
+
+  <rect x="66" y="846" width="298" height="132" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
+  <text x="78" y="866" class="h3">course-planner-fullstack-starter/</text>
+  <text x="78" y="885" class="t">Full-stack version of the board above</text>
+  <text x="78" y="903" class="t">FastAPI (uv), SQLite, sign-in, AI chat</text>
+  <text x="78" y="921" class="t">Dockerfile, scripts/start.sh, stop.sh</text>
+  <text x="78" y="939" class="t">docs/PLAN.md, AGENTS.md, backend/AGENTS.md</text>
+  <text x="78" y="961" class="lblA">Detailed on the right  →</text>
+
+  <!-- ============ RIGHT: FULL STACK ============ -->
+  <rect x="420" y="90" width="1150" height="920" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="440" y="120" class="h2">Course Planner: runtime architecture</text>
+
+  <!-- Browser -->
+  <rect x="440" y="150" width="300" height="300" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="456" y="176" class="h3">Browser (faculty member)</text>
+  <text x="456" y="194" class="lbl">Plain HTML / CSS / JS, no framework</text>
+  <rect x="456" y="206" width="268" height="70" rx="8" fill="#fff" stroke="#93c5fd"/>
+  <text x="468" y="226" class="h3">login.html + login.js</text>
+  <text x="468" y="245" class="t">GET /api/me (already signed in?)</text>
+  <text x="468" y="263" class="t">POST /api/login</text>
+  <rect x="456" y="286" width="268" height="148" rx="8" fill="#fff" stroke="#93c5fd"/>
+  <text x="468" y="306" class="h3">index.html + app.js + styles.css</text>
+  <text x="468" y="325" class="t">Kanban board: 5 renamable columns</text>
+  <text x="468" y="343" class="t">Cards: Lecture / Lab / Assignment / Quiz</text>
+  <text x="468" y="361" class="t">Drag to move, add, edit, delete</text>
+  <text x="468" y="379" class="t">AI chat sidebar</text>
+  <text x="468" y="397" class="t">User text shown with textContent</text>
+  <text x="468" y="415" class="t">Wraps fetch() in an ApiError helper</text>
+
+  <!-- Docker container -->
+  <rect x="790" y="140" width="760" height="560" rx="12" fill="#f1f5f9" stroke="#0ea5e9" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="806" y="164" class="h3">Docker container  "course-planner"</text>
+  <text x="1080" y="164" class="lbl">python:3.14-slim + uv  ·  uvicorn app.main:app  ·  127.0.0.1:8000</text>
+
+  <!-- main.py -->
+  <rect x="810" y="180" width="720" height="150" rx="10" fill="#fff" stroke="#0ea5e9" stroke-width="1.5"/>
+  <text x="826" y="204" class="h3">main.py  FastAPI app</text>
+  <text x="1000" y="204" class="lbl">Pydantic request models (extra="forbid", length limits)</text>
+  <text x="826" y="228" class="tm">GET  /api/health          POST /api/login     POST /api/logout   GET /api/me</text>
+  <text x="826" y="248" class="tm">GET  /api/board           PATCH /api/board    PATCH /api/columns/{id}</text>
+  <text x="826" y="268" class="tm">POST /api/cards           PATCH /api/cards/{id}   POST /api/cards/{id}/move</text>
+  <text x="826" y="288" class="tm">DELETE /api/cards/{id}    POST /api/chat</text>
+  <text x="826" y="314" class="t">Mounted last at "/": StaticFiles(frontend/)  ·  lifespan: load .env, init DB, create the .env user</text>
+
+  <!-- modules -->
+  <rect x="810" y="370" width="165" height="150" rx="10" fill="#fff" stroke="#8b5cf6"/>
+  <text x="824" y="394" class="h3">auth.py</text>
+  <text x="824" y="414" class="t">Argon2 hashes (pwdlib)</text>
+  <text x="824" y="432" class="t">Session token, stored</text>
+  <text x="824" y="450" class="t">as a SHA-256 hash</text>
+  <text x="824" y="468" class="t">HTTP-only cookie, 7 days</text>
+  <text x="824" y="486" class="t">current_user dependency</text>
+  <text x="824" y="504" class="t">on every protected route</text>
+
+  <rect x="995" y="370" width="165" height="150" rx="10" fill="#fff" stroke="#8b5cf6"/>
+  <text x="1009" y="394" class="h3">ai.py</text>
+  <text x="1009" y="414" class="t">System prompt + board</text>
+  <text x="1009" y="432" class="t">JSON + chat history</text>
+  <text x="1009" y="450" class="t">openai SDK, JSON mode</text>
+  <text x="1009" y="468" class="t">(fallback if unsupported)</text>
+  <text x="1009" y="486" class="t">Never logs the request</text>
+  <text x="1009" y="504" class="t">or the API key</text>
+
+  <rect x="1180" y="370" width="165" height="150" rx="10" fill="#fff" stroke="#8b5cf6"/>
+  <text x="1194" y="394" class="h3">actions.py</text>
+  <text x="1194" y="414" class="t">AI output = untrusted</text>
+  <text x="1194" y="432" class="t">parse_ai_output()</text>
+  <text x="1194" y="450" class="t">Schema per action:</text>
+  <text x="1194" y="468" class="t">create/edit/move/delete</text>
+  <text x="1194" y="486" class="t">apply_actions() returns</text>
+  <text x="1194" y="504" class="t">applied + rejected</text>
+
+  <rect x="1365" y="370" width="165" height="150" rx="10" fill="#fff" stroke="#8b5cf6"/>
+  <text x="1379" y="394" class="h3">db.py</text>
+  <text x="1379" y="414" class="t">Whole schema and</text>
+  <text x="1379" y="432" class="t">every SQL query</text>
+  <text x="1379" y="450" class="t">Every board query</text>
+  <text x="1379" y="468" class="t">takes user_id</text>
+  <text x="1379" y="486" class="t">Seeds a sample board</text>
+  <text x="1379" y="504" class="t">(CS-301 course)</text>
+
+  <rect x="810" y="560" width="250" height="110" rx="10" fill="#fff" stroke="#94a3b8"/>
+  <text x="826" y="584" class="h3">config.py</text>
+  <text x="826" y="604" class="t">load_env() reads .env:</text>
+  <text x="826" y="622" class="tm">APP_USERNAME, APP_PASSWORD</text>
+  <text x="826" y="640" class="tm">AI_BASE_URL, AI_MODEL</text>
+  <text x="826" y="658" class="tm">OPENROUTER_API_KEY</text>
+
+  <rect x="1080" y="560" width="450" height="110" rx="10" fill="#fffbeb" stroke="#d97706"/>
+  <text x="1096" y="584" class="h3">AI chat flow  (POST /api/chat)</text>
+  <text x="1096" y="604" class="t">1. main.py loads the user's board from db.py</text>
+  <text x="1096" y="622" class="t">2. ai.py sends prompt + board to the model  3. model returns JSON</text>
+  <text x="1096" y="640" class="t">4. actions.py validates each action  5. valid ones are written via db.py</text>
+  <text x="1096" y="658" class="t">6. response: reply, applied, rejected, updated board</text>
+
+  <!-- module arrows from main -->
+  <path d="M892,330 L892,368" class="line"/>
+  <path d="M1077,330 L1077,368" class="line"/>
+  <path d="M1262,330 L1262,368" class="line"/>
+  <path d="M1447,330 L1447,368" class="line"/>
+  <path d="M1345,470 L1363,470" class="line"/>
+
+  <!-- Browser <-> FastAPI -->
+  <path d="M740,240 L808,240" class="line"/>
+  <path d="M808,290 L742,290" class="line"/>
+  <text x="746" y="230" class="lbl">/api/*</text>
+  <text x="750" y="308" class="lbl">JSON</text>
+
+  <!-- SQLite -->
+  <rect x="1280" y="760" width="270" height="230" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="1296" y="784" class="h3">SQLite file  data/</text>
+  <text x="1296" y="802" class="lbl">Host folder mounted at /app/data</text>
+  <text x="1296" y="820" class="lbl">(survives restarts, git-ignored)</text>
+  <text x="1296" y="846" class="tm">users     id, username, pw_hash</text>
+  <text x="1296" y="866" class="tm">sessions  token_hash, user_id</text>
+  <text x="1296" y="886" class="tm">boards    id, user_id, title</text>
+  <text x="1296" y="906" class="tm">columns   id, board_id, position, name</text>
+  <text x="1296" y="926" class="tm">cards     id, column_id, position,</text>
+  <text x="1296" y="946" class="tm">          title, type, notes</text>
+  <text x="1296" y="972" class="lbl">One board per user; ON DELETE CASCADE</text>
+  <path d="M1515,520 L1515,545 L1545,545 L1545,730 L1415,730 L1415,758" class="line"/>
+  <text x="1424" y="750" class="lbl">sqlite3</text>
+
+  <!-- OpenRouter -->
+  <rect x="860" y="760" width="300" height="110" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="876" y="784" class="h3">OpenRouter (external)</text>
+  <text x="876" y="804" class="t">OpenAI-compatible chat completions</text>
+  <text x="876" y="822" class="t">Model from AI_MODEL in .env</text>
+  <text x="876" y="840" class="t">Errors become 502 / 503 for the user</text>
+  <text x="876" y="858" class="t">Not configured: chat returns 503</text>
+  <path d="M1070,520 L1070,700 L1010,700 L1010,758" class="lineA"/>
+  <text x="1020" y="740" class="lblA">HTTPS, API key</text>
+
+  <!-- .env -->
+  <rect x="440" y="500" width="300" height="110" rx="10" fill="#fef2f2" stroke="#dc2626"/>
+  <text x="456" y="524" class="h3">.env  (project root, git-ignored)</text>
+  <text x="456" y="544" class="t">Secrets only here, never logged</text>
+  <text x="456" y="562" class="t">.env.example lists names, empty values</text>
+  <text x="456" y="580" class="t">Passed in with docker run --env-file</text>
+  <text x="456" y="598" class="t">start.sh stops if it is missing</text>
+  <path d="M740,600 L808,620" class="line"/>
+
+  <!-- Build & test -->
+  <rect x="440" y="650" width="300" height="160" rx="10" fill="#f8fafc" stroke="#64748b"/>
+  <text x="456" y="674" class="h3">Build and run</text>
+  <text x="456" y="694" class="t">scripts/start.sh: docker build, then</text>
+  <text x="456" y="712" class="t">docker run -p 127.0.0.1:8000:8000</text>
+  <text x="456" y="730" class="t">-v ./data:/app/data --env-file .env</text>
+  <text x="456" y="748" class="t">scripts/stop.sh: removes the container</text>
+  <text x="456" y="766" class="t">Dockerfile: uv sync --frozen --no-dev</text>
+  <text x="456" y="784" class="t">copies backend/app and frontend/</text>
+
+  <rect x="440" y="830" width="300" height="160" rx="10" fill="#f8fafc" stroke="#64748b"/>
+  <text x="456" y="854" class="h3">Tests  backend/tests (pytest)</text>
+  <text x="456" y="874" class="tm">conftest.py</text>
+  <text x="456" y="892" class="tm">test_health.py   test_auth.py</text>
+  <text x="456" y="910" class="tm">test_board_api.py</text>
+  <text x="456" y="928" class="tm">test_chat.py</text>
+  <text x="456" y="950" class="t">ai.complete is swapped for a fake,</text>
+  <text x="456" y="968" class="t">so tests never call the real AI</text>
+
+  <!-- Docs -->
+  <rect x="860" y="900" width="390" height="90" rx="10" fill="#f8fafc" stroke="#64748b"/>
+  <text x="876" y="924" class="h3">Guidance for AI coding agents</text>
+  <text x="876" y="944" class="t">AGENTS.md: requirements, security rules, standards</text>
+  <text x="876" y="962" class="t">backend/AGENTS.md: backend-specific rules</text>
+  <text x="876" y="980" class="t">docs/PLAN.md: phases and checkpoints to follow</text>
+
+  <!-- legend -->
+  <line x1="1290" y1="1022" x2="1320" y2="1022" stroke="#475569" stroke-width="1.8"/>
+  <text x="1326" y="1026" class="lbl">internal call</text>
+  <line x1="1410" y1="1022" x2="1440" y2="1022" stroke="#b45309" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="1446" y="1026" class="lbl">external network</text>
+</svg>
