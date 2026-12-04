@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LabSlot</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>LabSlot: book a lab seat</h1>
+  <p><a href="incharge.html">Lab in-charge view</a></p>
+
+  <div class="controls">
+    <label>Roll number
+      <input id="roll" type="text" placeholder="CS2026001" maxlength="9" autocomplete="off">
+    </label>
+    <label>Date
+      <select id="date"></select>
+    </label>
+    <button id="load" type="button">Show</button>
+  </div>
+
+  <p id="message" class="message" role="status"></p>
+
+  <h2>Free seats</h2>
+  <table id="grid"></table>
+
+  <h2>My bookings</h2>
+  <table id="mine"></table>
+
+  <script src="app.js"></script>
+</body>
+</html>
